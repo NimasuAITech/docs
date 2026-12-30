@@ -64,6 +64,7 @@ const SECTIONS = [
           { file: "architecture/verticals/quickito/17-phased-rollout.md", title: "Phased Rollout" },
           { file: "architecture/verticals/quickito/25-ui-and-ai.md",      title: "UI/UX & AI" },
           { file: "architecture/verticals/quickito/20-mobile-app.md",     title: "Mobile App" },
+          { file: "architecture/verticals/quickito/30-recent-changes.md", title: "Recent Changes" },
         ]
       }
     ]
@@ -83,6 +84,7 @@ const SECTIONS = [
           { file: "engineering/04-e2e-testing.md",             title: "E2E Testing" },
           { file: "engineering/05-infrastructure-overview.md", title: "Infrastructure" },
           { file: "engineering/06-vscode-setup.md",            title: "VS Code Setup" },
+          { file: "engineering/07-vercel-deployment.md",         title: "Vercel Deployment" },
         ]
       }
     ]
