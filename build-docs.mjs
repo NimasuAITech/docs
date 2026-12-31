@@ -57,7 +57,7 @@ const SECTIONS = [
     colorBg: "#fef3c7", colorText: "#b45309", darkBg: "#3a2a10", darkText: "#fbbf24",
     groups: [
       {
-        label: null,
+        label: "Technical Architecture",
         docs: [
           { file: "architecture/verticals/quickito/10-overview.md",       title: "Overview" },
           { file: "architecture/verticals/quickito/15-modules.md",        title: "Module Capabilities" },
@@ -65,6 +65,15 @@ const SECTIONS = [
           { file: "architecture/verticals/quickito/25-ui-and-ai.md",      title: "UI/UX & AI" },
           { file: "architecture/verticals/quickito/20-mobile-app.md",     title: "Mobile App" },
           { file: "architecture/verticals/quickito/30-recent-changes.md", title: "Recent Changes" },
+        ]
+      },
+      {
+        label: "Business & ERP",
+        docs: [
+          { file: "business/quickito/01-business-lifecycle.md",   title: "Business Lifecycle" },
+          { file: "business/quickito/02-warehouse-management.md", title: "Warehouse & Inventory" },
+          { file: "business/quickito/03-erp-coverage.md",         title: "ERP Scope & Coverage" },
+          { file: "business/quickito/04-future-scope.md",         title: "Future ERP Scope" },
         ]
       }
     ]

@@ -8,6 +8,13 @@ Platform core (auth, file service, AI gateway, payments, notifications, audit) i
 
 The vertical is scaffolded from `../platform/sample-vertical` and follows every platform invariant defined in `docs/architecture/platform/*` — one Postgres schema (`quickito`), RLS via `withTenant`, module registration via `qk-shared`, skeleton-host `apps/web`, and (added in this doc) an Expo `apps/mobile`.
 
+## Business & ERP Documentation
+
+- [Business Lifecycle & Requirements](../../../business/quickito/01-business-lifecycle.md) — Order-to-Cash flow, prefilling across Inquiry → Quotation → Sales Order → Invoice → Delivery → Dispatch, and stock deduction.
+- [Warehouse & Inventory Management](../../../business/quickito/02-warehouse-management.md) — Stock ledger architecture, UoM master (`qk_uom`), Stock Item Wizard, and multi-warehouse operations.
+- [ERP Scope & Module Coverage](../../../business/quickito/03-erp-coverage.md) — Which ERP domains Quickito currently handles.
+- [Future ERP Scope & Roadmap](../../../business/quickito/04-future-scope.md) — Planned capabilities (MRP, batch traceability, GL accounting, portals).
+
 ---
 
 ## Module Dependency Graph
