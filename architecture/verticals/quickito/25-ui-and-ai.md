@@ -1,6 +1,6 @@
 # Quickito — UI/UX Redesign & AI Assistance
 
-> **Status: planned / in progress.** This document is the design spec for the app-shell redesign, the responsive/mobile requirements, the AI "context" panel, and the universal AI document extractor. It is the reference the staged implementation follows. Where the AI model is not yet wired, the behaviour is **placeholder** by design (see [Pluggable AI provider](#pluggable-ai-provider)).
+> **Status: implemented (phased rollout).** This document describes the app-shell design, light/dark branding system, responsive/mobile requirements, the AI "context" panel, and the universal AI document & stock extractor. AI features are gated by the `ai-gateway` tenant module and degrade gracefully when no model endpoint is configured (see [Pluggable AI provider](#pluggable-ai-provider)).
 
 ## Context
 
@@ -51,8 +51,8 @@ The reference CSS (full component spec: KPI cards, data table, board, timeline, 
 
 ### Page & record patterns
 
-- **List pages**: `PageHeader` (eyebrow + title + subtitle + More/New) → KPI `StatCard` row → a Card with **Table / Board / Timeline** `ViewTabs` + filter/status/date-range → a paginated `DataTable`. Board reuses existing kanban views; Timeline shows a "coming soon" empty state where no timeline exists.
-- **Create forms**: a **stepped slide-over** (right-side `Sheet`) with a numbered `Stepper` (e.g. *Inquiry details → Requirements → Review*), a "Save as draft" + "All changes saved" footer, and an embedded **AI Import** affordance. Create forms POST the same body to the same existing API routes — this is a presentation refactor only.
+- **List pages**: `PageHeader` (eyebrow + title + subtitle + More / `+` primary CTA) → KPI `StatCard` row → a Card with **Table / Board / Timeline** `ViewTabs` + filter/status/date-range → a paginated `DataTable`. Board reuses existing kanban views; Timeline (`TimelineGrid`) is rendered when the tenant's `has_timelines` feature flag is enabled.
+- **Create forms**: **stepped wizards** (`DocWizard` / side-over `Sheet`) with a numbered `Stepper` across Inquiries, Quotations, Sales Orders, BoM, Purchase Requests, Purchase Orders, and GRNs, plus an embedded **AI Import** affordance when `ai-gateway` is enabled.
 - **Detail pages**: standard content + the docked AI context panel.
 
 ### Reusable primitives (new, repo-owned)
@@ -132,7 +132,7 @@ On a record/detail page (inquiry, quotation, sales order, BoM, PO, inventory ite
 - `quotation` → import wizard at `/dashboard/quotations/import` → saves to `/api/qk/quotations` (customer assigned on the record afterward, since AI can't resolve a tenant party id from a name reliably).
 - `purchase_order` → import wizard at `/dashboard/purchase/orders/import` → saves to `/api/qk/purchase/orders` (supplier assigned on the record afterward).
 - `bom` → **review-only** wizard at `/dashboard/bom/import` — creating a BoM needs real item ids for the finished good + every component, which free-text extraction can't resolve; reviewed output is exportable, then entered in the BoM builder.
-- `product_list` → **review-only** at `/dashboard/inventory/import` — no item-master create API yet.
+- `product_list` / stock import → `StockImportSheet`, `/dashboard/inventory/import`, and `/api/qk/inventory/import` — supports TXT, DOC/DOCX, CSV, and Excel (`.xlsx`/`.xls`) with optional AI Gateway extraction to create inventory items directly.
 - `work_order` → **review-only** at `/dashboard/work-orders/import` — no work-order backend yet (future production phase).
 
 Every list page with a saveable import exposes an **Import** button beside **New**. All create routes are unchanged; wizards only POST existing payloads.
