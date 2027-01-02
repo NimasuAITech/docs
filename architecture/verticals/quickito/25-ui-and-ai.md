@@ -102,12 +102,12 @@ QK_AI_BASE_URL=http://localhost:11434/v1   # local OpenAI-compatible server
 QK_AI_MODEL=llama3.1:8b-instruct     # or any local model id
 ```
 
-### AI context panel
+### AI context panel & workspace insights
 
-On a record/detail page (inquiry, quotation, sales order, BoM, PO, inventory item):
-- **Connected signals** — rule-based, computed from existing module data (e.g. *material readiness* from stock balances, *capacity impact* from process/resource load, *quality history* placeholder). These always render, model or not.
-- **Context intelligence** — a model-generated summary + confidence + recommended action, produced by sending the record's structured data to `callModel`. When `aiAvailable:false`, this section shows a placeholder and the signals carry the panel.
-- Served by `POST /api/ai/context`.
+- **Connected signals** — rule-based, computed from existing module data (e.g. *material readiness* from stock balances, *capacity impact* from process/resource load). These always render, model or not.
+- **Context intelligence & Apply recommendation** — a model-generated summary + confidence + recommended action via `POST /api/ai/context` (`noTimeout: true`). Clicking **Apply recommendation** navigates directly to the next stage's pre-filled wizard (e.g. accepted quotation → Sales Order, inquiry → Quotation, SO → Delivery/Invoice, PO → GRN) using validated record UUIDs.
+- **Async workspace insights (`AIInsightBanner`)** — non-blocking banner on all main list pages and the **Home** dashboard via `POST /api/ai/insight`. On Home, insights are tailored to the signed-in user's role with up to 3 clickable action cards.
+- **Per-tenant AI configuration** — configurable under **Settings → AI Gateway** (`/dashboard/settings/ai`, visible when `ai-gateway` is enabled) with Endpoint URL, Model name, and password-viewable API key. Default mode is `gateway`.
 
 ### Universal AI document extractor
 
