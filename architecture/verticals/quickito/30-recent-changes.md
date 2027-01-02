@@ -18,22 +18,19 @@
 ## User interface & Design system
 - **Light & Dark Themes**: Updated `apps/web/app/globals.css` and `BrandingStyle.tsx` so tenant primary/accent branding colors apply consistently across all installed modules in both light and dark modes.
 - **Table & Typography**: Aligned `DataTable` row heights, cell padding, header labels, and text sizes (`globals.css`, `data-table.tsx`) with the reference design system.
-- **Unified CTAs & Navigation**: Created shared `CtaButton` / `CtaLink` primitives (`cta-button.tsx`) with consistent sizing and styling (`primary`, `secondary`, `danger`) across all list and detail screens; renamed the first sidebar item to **Home** with a home icon; removed the `"Waiting for server / cache…"` pill from `BusyIndicator`.
+- **Unified CTAs & Navigation**: Moved shared UI primitives (`CtaButton`, `PageHeader`, `Sheet`, `Stepper`) into `@nimasu/ui` (`../platform/packages/ui`) with consistent sizing and styling (`primary`, `secondary`, `danger`) across all list and detail screens; renamed the first sidebar item to **Home** with a home icon; removed the `"Waiting for server / cache…"` pill from `BusyIndicator`; dynamic page `<title>` set to `Quickito | <Company Name>`.
 - **Timelines View**: Implemented `TimelineGrid` across Inquiries, Quotations, Sales Orders, Inventory Movements, Invoices, Deliveries, and Dispatches, gated behind the `has_timelines` tenant feature flag.
-- **AI Gateway, Insights & Actions**:
+- **AI Gateway, Insights & Actions (Platform-shared)**:
+  - Moved tenant-scoped `callTenantModel`, `recordTenantAiUsage`, and AES-256-GCM `encryptAiKey` / `decryptAiKey` into `@nimasu/platform-ai-gateway` (`../platform/platform/ai-gateway`).
   - Added `AiGatewayProvider` (`ai-gateway-context.tsx`) so AI Context Panel, AI Import, and AI Insight banners render only when `ai-gateway` is enabled.
   - Bypassed the 15s `withApiGuard` timeout (`noTimeout: true`, `maxDuration = 300`) for all AI endpoints (`/api/ai/context`, `/api/ai/extract`, `/api/ai/insight`, `/api/qk/inventory/import`) and defaulted `resolveMode()` to `gateway`.
   - Added non-blocking `AIInsightBanner` across all main list pages and role-based prioritized action cards on the **Home** dashboard (`QuickitoDashboard`).
   - Wired `AIContextPanel` **Apply recommendation** button with UUID validation and pre-fill navigation across Inquiry → Quotation → Sales Order → Delivery / Invoice / GRN.
-  - Added a dedicated **AI Gateway** settings tab (`/dashboard/settings/ai`, gated by `ai-gateway`) with Endpoint URL, Model name, and password-viewable API key persisted per tenant.
+  - Added a dedicated **AI Gateway** settings tab (`/dashboard/settings/ai`, gated by `ai-gateway`) with Endpoint URL, Model name, and password-viewable, AES-256-GCM encrypted API key persisted per tenant in `tenants.metadata.aiConfig`.
 
-## Settings, Company Profile & Default Terms
-- **Consistent Settings Layout**: Aligned all settings tabs (General, Branding, Landing Page, AI Gateway, Company Profile, Warehouses & Stores) with consistent form styling and per-tab Save buttons.
-- **General & Warehouses**: Made the tenant URL slug read-only (one-time signup) and moved **Warehouses & Stores** configuration (`/api/qk/settings/warehouses`) under General settings.
-- **Default Terms & Conditions**: Seeded a 7-point `DEFAULT_COMPANY_TERMS` in `qkCompanyProfile` (for demo, trial, and newly signed-up tenants) and wired it as the default across Quotations, Sales Orders, Invoices, and Purchase Orders.
-
-## Accounts, Platform & Developer Docs
-- Trial billing, per-module pricing, and multi-currency support; added the **Customize** plan (starts at ₹2,999/month with AI modules enabled; customer provides AI credits and API key separately) in seed and the marketing pricing page.
+## Accounts, Platform & Seed Data
+- Trial billing, per-module pricing (`$2.50/mo` default per module), and multi-currency support; added the **Customize** plan (starts at ₹2,999/month with AI modules enabled; customer provides AI credits and API key separately) in seed and the marketing pricing page.
+- Added **SGK Enterprises (`sgk-solars`)** tenant seed (`owner@sgksolars.com` / `admin@sgksolars.com`) with Waaree solar products, Waaree Energies Ltd as supplier, 2 records per module, and published landing page.
 - Non-blocking cache/startup initialization (`instrumentation.ts`, `middleware.ts`, `register-modules.ts`).
 - **Internal Swagger Docs**: Added OpenAPI 3.0 spec (`/api/internal/openapi`) and Swagger UI (`/internal/docs`) accessible internally only (disabled on live/production).
 
